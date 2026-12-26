@@ -1,4 +1,5 @@
 ;!#
+;; /home/emporas/repos/inventory-3d/palette.scm
 
 ;; ============================================================
 ;; GIMP SCRIPT-FU β€” PALLET DRAWING

@@ -1,13 +1,33 @@
+# macOS
 .DS_Store
-.idea
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs
 *.log
+
+# Temporary files
 tmp/
+*.tmp
+.inventory-3d-*/
 
 # Rust build artifacts
-/rust/target/
+target/
 
-# Compiled Python extension
-/gimp-plugin/inventory-3d/*.so
+# Python virtual environments
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Compiled Python extensions
+/renderers/wooden-frame/python/*.so
 
 # Python/Rust wheels
-/rust/*.whl
+*.whl
+
+# Generated images
+/output/

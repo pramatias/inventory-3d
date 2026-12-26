@@ -1,0 +1,9 @@
+README.md
+python/palette.py
+rust/Cargo.toml
+rust/pyproject.toml
+rust/src/geometry.rs
+rust/src/lib.rs
+rust/src/palette.rs
+rust/src/params.rs
+rust/src/primitives.rs
