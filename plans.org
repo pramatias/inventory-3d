@@ -1,4 +1,5 @@
 * Useful Info
+This is the gimp fu code which describes the second file drawn in Gimp. I want now to add in the Green area of the drawing, the green areas of the REAL image, which are the paths which employees can move. Describe the paths of the real image which have to be written by code and drawn eventually. I want just the description of their relative position in the warehouse. I will figure out myself how to write the code, but I want roughly the coordinates of the paths as a description
 * TinyScheme implementation
 
 #+begin_src scheme
@@ -914,7 +915,6 @@ Gimp.main(Inventory3D.__gtype__, sys.argv)
 #+begin_src python
 
 #+end_src
-
 
 * Rust Code
 
