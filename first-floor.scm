@@ -16,8 +16,8 @@
 ;; CONFIGURATION
 ;; ============================================================
 
-(define IMAGE-WIDTH  2080)
-(define IMAGE-HEIGHT 2080)
+(define IMAGE-WIDTH  1024)
+(define IMAGE-HEIGHT 1024)
 
 ;; Reference/design dimensions.
 (define BASE-WIDTH  1080.0)
