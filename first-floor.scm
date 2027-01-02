@@ -5,9 +5,8 @@
 ;; GIMP SCRIPT-FU — BUILDING OUTLINE + WAREHOUSE PATHS
 ;;
 ;; All geometry is defined in a 1080 x 1080 reference system.
-;; Coordinates, line widths, shelves, corridors, and the
-;; spectator marker automatically scale to IMAGE-WIDTH and
-;; IMAGE-HEIGHT.
+;; Coordinates, line widths, shelves, and corridors automatically
+;; scale to IMAGE-WIDTH and IMAGE-HEIGHT.
 ;;
 ;; Change IMAGE-WIDTH and IMAGE-HEIGHT to resize everything.
 ;; ============================================================
@@ -39,11 +38,6 @@
 (define BLACK-G 0)
 (define BLACK-B 0)
 
-;; Spectator marker / "Είστε Εδώ".
-(define BLUE-R 0)
-(define BLUE-G 70)
-(define BLUE-B 180)
-
 ;; Shelf default color.
 (define PURPLE-R 128)
 (define PURPLE-G 0)
@@ -56,9 +50,6 @@
 
 ;; Reference line width in the 1080 x 1080 design.
 (define BASE-LINE-WIDTH 10.0)
-
-;; Spectator marker radius in the 1080 x 1080 design.
-(define BASE-SPECTATOR-RADIUS 12.0)
 
 
 ;; ============================================================
@@ -346,19 +337,6 @@
         (/ SHELF-LENGTH 2.0)
         SHELF-SEGMENT-DEPTH
         (make-line-color PURPLE-R PURPLE-G PURPLE-B)))))
-
-
-;; ============================================================
-;; SPECTATOR / "YOU ARE HERE" POINT
-;; ============================================================
-
-;; Centered on the right elevator.
-(define SPECTATOR-X
-  ELEVATOR-CENTER-2-X)
-
-;; Positioned at the bottom of the right elevator.
-(define SPECTATOR-Y
-  (+ ELEVATOR-CENTER-Y ELEVATOR-HALF-HEIGHT))
 
 
 ;; ============================================================
@@ -862,43 +840,6 @@
 
 
 ;; ============================================================
-;; DRAW SPECTATOR POINT
-;; ============================================================
-
-(define (draw-spectator-point drawable image)
-  (gimp-context-set-foreground
-    (list
-      BLUE-R
-      BLUE-G
-      BLUE-B))
-
-  (let*
-    ((radius
-       (psize BASE-SPECTATOR-RADIUS))
-
-     ;; Convert the reference position to actual pixels.
-     (center-x
-       (px SPECTATOR-X))
-
-     (center-y
-       (py SPECTATOR-Y)))
-
-    (gimp-image-select-ellipse
-      image
-      CHANNEL-OP-REPLACE
-      (- center-x radius)
-      (- center-y radius)
-      (* 2 radius)
-      (* 2 radius))
-
-    (gimp-drawable-edit-fill
-      drawable
-      FILL-FOREGROUND)
-
-    (gimp-selection-none image)))
-
-
-;; ============================================================
 ;; MAIN
 ;; ============================================================
 
@@ -964,8 +905,8 @@
     ;; --------------------------------------------------------
 
     ;; Draw filled green evacuation corridors first, so that
-    ;; the building outlines, elevators, shelf, and blue marker
-    ;; remain visible above them.
+    ;; the building outlines, elevators, and shelf remain visible
+    ;; above them.
     (draw-warehouse-paths
       layer
       image
@@ -1003,11 +944,6 @@
       DEFAULT-SHELF
       line-width)
 
-
-    ;; Blue spectator marker.
-    (draw-spectator-point
-      layer
-      image)
 
 
     ;; Display the finished image.
